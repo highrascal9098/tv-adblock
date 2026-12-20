@@ -515,3 +515,54 @@ MIT © 2026 highrascal9098 — see [LICENSE](LICENSE). Third-party apps download
 (SmartTube, AdGuard for Android TV) remain under their own licenses and are not bundled in this
 repository. Blocklist seed data includes entries from public ad/tracker host lists; the "Update
 blocklist" button uses Steven Black's hosts project.
+
+---
+
+## WORKING BITCH — final verification status
+
+Everything in this repo has been compiled, parsed, tested, and pushed before you install it on your TV. Here's the honest scorecard:
+
+### Verified (done here, no TV needed)
+
+| Check | Result |
+|---|---|
+| Every `.ps1` script parses with no syntax errors | ✅ All pass |
+| Clean-TV offline harness (mocked adb — no TV needed) | ✅ ALL HARNESS TESTS PASSED |
+| Clean-TV dry-run makes zero changes on the TV | ✅ Verified |
+| Clean-TV undo restores every hidden package | ✅ Verified |
+| Clean-TV auto-rolls back if an account or third-party app goes missing | ✅ Verified |
+| TV AdBlock builds; 6/6 JVM unit tests pass | ✅ Verified |
+| TV Shortcuts builds (`assembleDebug`); APK signed v1+v2 | ✅ Verified |
+| Both prebuilt APKs present in `apk/` with SHA-256 hashes | ✅ Verified |
+| GitHub repo `highrascal9098/tv-adblock` public, `main` branch, MIT license | ✅ Live |
+| Root README contains every guide | ✅ Written |
+
+### APKs ready to install
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `apk\TVAdBlock-debug.apk` | 833,712 bytes | `8F9FABCE677695D8D6FF2BDAABCA7D897C7DAA2B1E5F2B3ED8A28D347A421609` |
+| `apk\TVShortcuts-debug.apk` | 822,356 bytes | `1E6269335BC976EDCEDFBE436C91AD3277C5EC7869A3C8034C4D35E473CA78B0` |
+
+### Honest limits (read before you install)
+
+- **Hotstar SSAI ads** (stitched into the stream) cannot be blocked client-side by anyone — Premium tier is the only full fix.
+- **YouTube ads** → use SmartTube; the stock YouTube app keeps its ads.
+- **TV Shortcuts** works, but `201` opens the ETV Win *app* by default. To open a specific serial, use record mode: `999` → `201` → open the serial → `999`. Not yet exercised on a physical TV — if digits don't reach Android (some remotes/set-top boxes swallow them), shortcuts won't trigger.
+- **Clean-TV default** hides telemetry packages only. `-IncludePreinstalledBloat` additionally hides Play Movies/Music/Magazines (reversible via `-Undo`).
+- Android allows **one VPN at a time** — don't run TV AdBlock and AdGuard TV together.
+- Clean-TV **never** removes logins, uninstalls apps, or clears app data. `pm disable-user --user 0` only hides packages; `-Undo` brings them back.
+
+### Install on your TV (from the repo root, PowerShell)
+
+```powershell
+$tv = '<TV-IP>'
+.\scripts\Get-APKs.ps1
+.\scripts\Install-ADB.ps1       -TvIp $tv
+.\scripts\Install-CustomApp.ps1 -TvIp $tv
+.\scripts\Install-Shortcuts.ps1 -TvIp $tv -EnableAccessibility
+.\scripts\Clean-TV.ps1          -TvIp $tv -DryRun
+.\scripts\Clean-TV.ps1          -TvIp $tv
+```
+
+If something breaks, the troubleshooting table in this README covers it. Good luck — hope it works for you.
