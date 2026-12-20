@@ -1,0 +1,90 @@
+# TV AdBlock seed blocklist (hosts format).
+#
+# This is a small, conservative list that ships inside the APK so blocking
+# works before the first online update. The app's "Update blocklist" button
+# downloads the much larger Steven Black unified hosts list and merges it in.
+#
+# Hotstar ad-only hosts. Verified by watching the TV app's requests; both are
+# used for ads, not playback. If Hotstar ever misbehaves, delete these two
+# lines and rebuild.
+0.0.0.0 hesads.akamaized.net
+0.0.0.0 shifu.hotstarext.com
+
+# Google advertising and measurement
+0.0.0.0 doubleclick.net
+0.0.0.0 googlesyndication.com
+0.0.0.0 googleadservices.com
+0.0.0.0 adservice.google.com
+0.0.0.0 2mdn.net
+0.0.0.0 google-analytics.com
+0.0.0.0 googletagmanager.com
+0.0.0.0 app-measurement.com
+0.0.0.0 crashlytics.com
+0.0.0.0 firebase-settings.crashlytics.com
+
+# Ad exchanges and sell-side platforms
+0.0.0.0 adsrvr.org
+0.0.0.0 adnxs.com
+0.0.0.0 rubiconproject.com
+0.0.0.0 pubmatic.com
+0.0.0.0 openx.net
+0.0.0.0 criteo.com
+0.0.0.0 criteo.net
+0.0.0.0 taboola.com
+0.0.0.0 outbrain.com
+0.0.0.0 scorecardresearch.com
+0.0.0.0 quantserve.com
+0.0.0.0 moatads.com
+0.0.0.0 adsafeprotected.com
+0.0.0.0 imrworldwide.com
+0.0.0.0 amazon-adsystem.com
+0.0.0.0 smartadserver.com
+0.0.0.0 teads.tv
+0.0.0.0 spotxchange.com
+0.0.0.0 yieldmo.com
+0.0.0.0 indexww.com
+0.0.0.0 casalemedia.com
+0.0.0.0 contextweb.com
+0.0.0.0 districtm.io
+0.0.0.0 sharethrough.com
+0.0.0.0 triplelift.com
+0.0.0.0 undertone.com
+
+# Mobile app ad SDKs
+0.0.0.0 adcolony.com
+0.0.0.0 applovin.com
+0.0.0.0 unityads.unity3d.com
+0.0.0.0 vungle.com
+0.0.0.0 chartboost.com
+0.0.0.0 inmobi.com
+0.0.0.0 startapp.com
+0.0.0.0 mopub.com
+0.0.0.0 tapjoy.com
+0.0.0.0 ironsrc.com
+0.0.0.0 supersonicads.com
+0.0.0.0 appnext.com
+0.0.0.0 digitalturbine.com
+0.0.0.0 fyber.com
+0.0.0.0 ogury.com
+0.0.0.0 smaato.com
+
+# Analytics and attribution
+0.0.0.0 branch.io
+0.0.0.0 appsflyer.com
+0.0.0.0 adjust.com
+0.0.0.0 kochava.com
+0.0.0.0 amplitude.com
+0.0.0.0 mixpanel.com
+0.0.0.0 segment.io
+0.0.0.0 api.segment.io
+0.0.0.0 bugsnag.com
+0.0.0.0 sentry.io
+0.0.0.0 newrelic.com
+0.0.0.0 flurry.com
+0.0.0.0 data.flurry.com
+0.0.0.0 umeng.com
+0.0.0.0 localytics.com
+0.0.0.0 apsalar.com
+0.0.0.0 apptentive.com
+0.0.0.0 leanplum.com
+0.0.0.0 optimizely.com

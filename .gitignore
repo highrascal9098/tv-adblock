@@ -1,0 +1,15 @@
+# Gradle / Android build output
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+
+# Downloaded kit APKs (third-party, not our source)
+apks/
+
+# Clean-TV runtime journal (machine-specific; do not commit)
+clean-journal.json
+scripts/clean-journal.json
+scripts/clean-journal*.json
